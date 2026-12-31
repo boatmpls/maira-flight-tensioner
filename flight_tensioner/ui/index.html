@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAIRA FlightTensioner — DCS Warbird G-Tensioner</title>
+  <link rel="stylesheet" href="/static/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Status Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <h1>MAIRA FlightTensioner</h1>
+          <div class="subtitle">DCS World Warbird G-Harness Controller</div>
+        </div>
+      </div>
+
+      <div class="status-pills">
+        <span id="pill-hw" class="pill warn"><span class="dot"></span><span id="pill-hw-text">SBT: Disconnected</span></span>
+        <span id="pill-dcs" class="pill"><span class="dot"></span><span id="pill-dcs-text">DCS: Waiting</span></span>
+        <span id="pill-air" class="pill info"><span class="dot"></span><span id="pill-air-text">AIR</span></span>
+        <span id="pill-profile" class="pill"><span id="pill-profile-text">P-51D Mustang</span></span>
+        <button id="btn-relax" class="btn btn-relax">Release Harness</button>
+      </div>
+    </header>
+
+    <!-- Live Cockpit Telemetry Strip -->
+    <section class="telemetry-grid">
+      <div class="gauge-card">
+        <div class="gauge-header">
+          <span class="gauge-title">Vertical G (Ny)</span>
+          <span id="val-g" class="gauge-value">1.00 G</span>
+        </div>
+        <div class="bar-track">
+          <div id="marker-g-1" class="bar-marker" style="left: 33.3%" title="1G Level Flight"></div>
+          <div id="bar-g" class="bar-fill"></div>
+        </div>
+        <div class="gauge-sub">
+          <span>-2G</span>
+          <span id="range-g">Obs: 1.00 / 1.00 G</span>
+          <span>+7G</span>
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <div class="gauge-header">
+          <span class="gauge-title">AoA &amp; Stall Buffet</span>
+          <span id="val-aoa" class="gauge-value">0.0°</span>
+        </div>
+        <div class="bar-track">
+          <div id="marker-aoa-onset" class="bar-marker" style="left: 50%" title="Buffet Onset"></div>
+          <div id="marker-aoa-max" class="bar-marker" style="left: 72%; background: var(--red)" title="Critical AoA"></div>
+          <div id="bar-aoa" class="bar-fill"></div>
+        </div>
+        <div class="gauge-sub">
+          <span id="val-ias">IAS: 0 kts</span>
+          <span id="val-buffet-pct">Buffet: 0%</span>
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <div class="gauge-header">
+          <span class="gauge-title">Harness Servos</span>
+          <span id="val-vib" class="pill" style="padding: 2px 8px; font-size: 11px;">Vib: Off</span>
+        </div>
+        <div class="servo-row">
+          <span class="lbl">L</span>
+          <div class="bar-track">
+            <div id="marker-l-neu" class="bar-marker" style="left: 50%"></div>
+            <div id="bar-l" class="bar-fill" style="background: var(--amber)"></div>
+          </div>
+          <span id="val-l-deg" class="deg">60.0°</span>
+        </div>
+        <div class="servo-row">
+          <span class="lbl">R</span>
+          <div class="bar-track">
+            <div id="marker-r-neu" class="bar-marker" style="left: 50%"></div>
+            <div id="bar-r" class="bar-fill" style="background: var(--amber)"></div>
+          </div>
+          <span id="val-r-deg" class="deg">60.0°</span>
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <div class="gauge-header">
+          <span class="gauge-title">Active Cue Mix</span>
+          <button id="btn-reset-obs" class="btn" style="padding: 2px 8px; font-size: 11px;">Reset Obs</button>
+        </div>
+        <div class="gauge-sub" style="margin-bottom: 4px;">
+          <span>Vert G: <strong id="cue-vg">0.00</strong></span>
+          <span>Roll/Slip: <strong id="cue-rs">0.00</strong></span>
+        </div>
+        <div class="gauge-sub" style="margin-bottom: 4px;">
+          <span>Surge: <strong id="cue-surge">0.00</strong></span>
+          <span>TD/Ord: <strong id="cue-td">0.00</strong></span>
+        </div>
+        <div class="gauge-sub">
+          <span>Gunfire: <strong id="cue-gun">0.00</strong></span>
+          <span id="val-aircraft">Aircraft: —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-gload">G-Load &amp; Profiles</button>
+      <button class="tab-btn" data-tab="tab-cues">Warbird Cues</button>
+      <button class="tab-btn" data-tab="tab-cal">Calibration &amp; Sandbox Test</button>
+      <button class="tab-btn" data-tab="tab-dcs">DCS Export Setup</button>
+    </nav>
+
+    <!-- TAB 1: G-Load & Profiles -->
+    <section id="tab-gload" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Airframe Profile</h2>
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+            <input type="checkbox" id="chk-auto-switch" />
+            Auto-switch profile from DCS aircraft
+          </label>
+        </div>
+        <div class="btn-row">
+          <select id="sel-profile" style="min-width: 240px;"></select>
+          <span id="profile-desc" class="muted"></span>
+        </div>
+        <div class="inline-form">
+          <input type="text" id="clone-name" placeholder="New profile name (e.g. Spitfire Mk IX)" style="min-width: 220px;" />
+          <input type="text" id="clone-patterns" placeholder="DCS match tokens (e.g. Spitfire, Spit)" style="min-width: 240px;" />
+          <button id="btn-clone-profile" class="btn">Clone Active Profile</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Vertical G Mode (1G Baseline)</h2>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+              <input type="checkbox" id="vg-enabled" /> Enabled
+            </label>
+          </div>
+
+          <div class="mode-cards">
+            <div class="mode-card" data-mode="pos_tighten_neg_relax">
+              <div class="mc-title">+G Tighten / &lt;1G Relax</div>
+              <div class="mc-desc">Recommended. 1G = Neutral. Pulls (&gt;1G) tighten toward Max; unloading (&lt;1G) relaxes toward Min.</div>
+            </div>
+            <div class="mode-card" data-mode="both_tighten">
+              <div class="mc-title">Both +G &amp; Neg-G Tighten</div>
+              <div class="mc-desc">+G tightens into seat; 0G lightens; negative G (&lt;0G) tightens again as you hang in the straps.</div>
+            </div>
+            <div class="mode-card" data-mode="neg_tighten_only">
+              <div class="mc-title">Neg-G / Pushover Only</div>
+              <div class="mc-desc">Tightens primarily on nose-down pushovers and negative G (&lt;1G), subtle slack on +G pulls.</div>
+            </div>
+          </div>
+
+          <canvas id="g-curve-canvas" class="curve-canvas" width="540" height="210"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Vertical G Shaping &amp; Master</h2>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><span>Positive Max G (maps to Max angle)</span><span id="lbl-vg-posmax" class="field-val"></span></div>
+            <input type="range" id="vg-pos-max" min="2.5" max="10.0" step="0.1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Negative Max G</span><span id="lbl-vg-negmax" class="field-val"></span></div>
+            <input type="range" id="vg-neg-max" min="-4.0" max="0.5" step="0.1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Positive G Strength</span><span id="lbl-vg-posgain" class="field-val"></span></div>
+            <input type="range" id="vg-pos-gain" min="0" max="1.3" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Negative / Unloading Strength</span><span id="lbl-vg-neggain" class="field-val"></span></div>
+            <input type="range" id="vg-neg-gain" min="0" max="1.3" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>1G Deadzone (G)</span><span id="lbl-vg-dz" class="field-val"></span></div>
+            <input type="range" id="vg-dz" min="0" max="0.5" step="0.01" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Response Curve (-1 soft / 0 linear / +1 sharp)</span><span id="lbl-vg-curve" class="field-val"></span></div>
+            <input type="range" id="vg-curve" min="-1.0" max="1.0" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Smoothing</span><span id="lbl-vg-smooth" class="field-val"></span></div>
+            <input type="range" id="vg-smooth" min="0" max="0.85" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Master Gain</span><span id="lbl-master-gain" class="field-val"></span></div>
+            <input type="range" id="master-gain" min="0.1" max="1.5" step="0.02" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Warbird Cues -->
+    <section id="tab-cues" class="tab-panel">
+      <div class="grid-2">
+        <!-- AoA Stall Buffet -->
+        <div class="card">
+          <div class="card-header">
+            <h2>High-AoA Stall Buffet (Arduino Vibration)</h2>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+              <input type="checkbox" id="aoa-enabled" /> Enabled
+            </label>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Buffet Onset AoA (deg)</span><span id="lbl-aoa-onset" class="field-val"></span></div>
+            <input type="range" id="aoa-onset" min="6" max="24" step="0.5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Full Stall Buffet AoA (deg)</span><span id="lbl-aoa-max" class="field-val"></span></div>
+            <input type="range" id="aoa-max" min="8" max="28" step="0.5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Minimum IAS Gate (kts)</span><span id="lbl-aoa-ias" class="field-val"></span></div>
+            <input type="range" id="aoa-ias" min="20" max="110" step="5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Onset → Peak Frequency (Hz)</span><span id="lbl-aoa-freq" class="field-val"></span></div>
+            <div class="btn-row">
+              <input type="range" id="aoa-min-freq" min="5" max="30" step="1" style="flex:1" />
+              <input type="range" id="aoa-max-freq" min="8" max="40" step="1" style="flex:1" />
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Max Vibration Amplitude (deg)</span><span id="lbl-aoa-amp" class="field-val"></span></div>
+            <input type="range" id="aoa-max-amp" min="1" max="12" step="1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Wing-Drop Slip Asymmetry</span><span id="lbl-aoa-asym" class="field-val"></span></div>
+            <input type="range" id="aoa-asym" min="0" max="1" step="0.05" />
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="aoa-headroom" /> Reserve servo headroom so buffet stays crisp at Max G</label>
+          </div>
+        </div>
+
+        <!-- Roll & Slip Differential -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Roll Rate &amp; Sideslip Differential (L/R)</h2>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+              <input type="checkbox" id="rs-enabled" /> Enabled
+            </label>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Roll-Rate Gain</span><span id="lbl-rs-rollgain" class="field-val"></span></div>
+            <input type="range" id="rs-roll-gain" min="0" max="0.8" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Max Roll Rate Reference (deg/s)</span><span id="lbl-rs-rollmax" class="field-val"></span></div>
+            <input type="range" id="rs-roll-max" min="40" max="280" step="5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Sideslip / Ball Gain</span><span id="lbl-rs-slipgain" class="field-val"></span></div>
+            <input type="range" id="rs-slip-gain" min="0" max="0.8" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Smoothing</span><span id="lbl-rs-smooth" class="field-val"></span></div>
+            <input type="range" id="rs-smooth" min="0" max="0.85" step="0.02" />
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="rs-tighten-only" /> Tighten-only mode (one shoulder tightens, opposite holds)</label>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="rs-roll-invert" /> Invert Roll L/R direction</label>
+            <label><input type="checkbox" id="rs-slip-invert" /> Invert Slip L/R direction</label>
+          </div>
+        </div>
+
+        <!-- Ground & Landing + Air Surge -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Ground Roll, Braking &amp; Touchdown</h2>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+              <input type="checkbox" id="gnd-enabled" /> Enabled
+            </label>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Wheel Braking Surge Gain</span><span id="lbl-gnd-brake" class="field-val"></span></div>
+            <input type="range" id="gnd-brake-gain" min="0" max="1.3" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Wheel Braking Max G</span><span id="lbl-gnd-brakemax" class="field-val"></span></div>
+            <input type="range" id="gnd-brake-max" min="0.4" max="2.5" step="0.05" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Touchdown Impact Thump Gain</span><span id="lbl-gnd-td" class="field-val"></span></div>
+            <input type="range" id="gnd-td-gain" min="0" max="1.2" step="0.02" />
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="gnd-rumble-enabled" /> Runway Roll Rumble</label>
+            <label><input type="checkbox" id="gnd-brake-invert" /> Invert Braking Surge</label>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Runway Rumble Max Amplitude (deg)</span><span id="lbl-gnd-rumble-amp" class="field-val"></span></div>
+            <input type="range" id="gnd-rumble-amp" min="0" max="8" step="1" />
+          </div>
+          <hr style="border:0; border-top:1px solid var(--border); margin: 12px 0;" />
+          <div class="toggle-row">
+            <label><input type="checkbox" id="air-surge-enabled" /> Airborne Throttle / Dive-Brake Surge</label>
+            <label><input type="checkbox" id="air-surge-invert" /> Invert</label>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Airborne Surge Gain</span><span id="lbl-air-surge" class="field-val"></span></div>
+            <input type="range" id="air-surge-gain" min="0" max="0.8" step="0.02" />
+          </div>
+        </div>
+
+        <!-- Gunfire, Ordnance & Engine -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Gunfire, Ordnance &amp; Engine Idle</h2>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="wpn-gun-enabled" /> Gunfire / .50 Cal Recoil &amp; Vibration</label>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Gunfire Recoil Surge</span><span id="lbl-wpn-recoil" class="field-val"></span></div>
+            <input type="range" id="wpn-recoil" min="0" max="0.6" step="0.02" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Gunfire Frequency (Hz)</span><span id="lbl-wpn-freq" class="field-val"></span></div>
+            <input type="range" id="wpn-freq" min="8" max="35" step="1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Gunfire Vibration Amplitude (deg)</span><span id="lbl-wpn-amp" class="field-val"></span></div>
+            <input type="range" id="wpn-amp" min="0" max="10" step="1" />
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="wpn-ord-enabled" /> Bomb / Rocket Release Thump</label>
+          </div>
+          <hr style="border:0; border-top:1px solid var(--border); margin: 12px 0;" />
+          <div class="toggle-row">
+            <label><input type="checkbox" id="eng-enabled" /> Engine Idle / Prop Hum</label>
+            <label><input type="checkbox" id="eng-gnd-only" /> Ground Only (recommended)</label>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Engine Idle Amplitude (deg)</span><span id="lbl-eng-amp" class="field-val"></span></div>
+            <input type="range" id="eng-amp" min="0" max="4" step="1" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Calibration & Sandbox Test -->
+    <section id="tab-cal" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Harness Release Keybind &amp; Slack Amount</h2>
+          <div class="btn-row">
+            <span id="pill-mod-held" class="pill" style="display:none;"><span class="dot"></span><span id="pill-mod-held-text">Modifier Idle</span></span>
+            <span id="badge-release-bind" class="pill">Keybind: Not Bound</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <div class="field-head">
+                <span>Release Angle (lower = more slack; can go below flight Min)</span>
+                <span id="lbl-hw-release" class="field-val">40°</span>
+              </div>
+              <input type="range" id="hw-release" min="0" max="120" step="1" />
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <div class="field-head"><span>Release Behavior</span></div>
+              <select id="hw-release-mode" style="min-width: 240px;">
+                <option value="toggle">Toggle (press on / press off)</option>
+                <option value="hold">Hold (release while trigger held)</option>
+              </select>
+            </div>
+            <p class="muted" style="margin: 6px 0 0;">
+              Tip: Click <strong>Release Harness</strong> (top right) and drag Release Angle while sitting in your rig to feel the exact slack you want.
+            </p>
+          </div>
+          <div>
+            <div class="field">
+              <div class="field-head">
+                <span>1. Modifier (Optional — e.g. hold HOTAS button)</span>
+                <span id="lbl-release-mod" class="field-val">None</span>
+              </div>
+              <div class="btn-row">
+                <button id="btn-bind-modifier" class="btn">Bind Modifier</button>
+                <button id="btn-clear-modifier" class="btn">Clear</button>
+              </div>
+            </div>
+            <div class="field" style="margin-top: 10px;">
+              <div class="field-head">
+                <span>2. Trigger Button / Key (e.g. Gear-Falcon BB9 or keyboard)</span>
+                <span id="lbl-release-trig" class="field-val">Not bound</span>
+              </div>
+              <div class="btn-row">
+                <button id="btn-bind-release" class="btn btn-primary">Bind Trigger</button>
+                <button id="btn-clear-release" class="btn">Clear</button>
+              </div>
+            </div>
+            <div id="bind-status-hint" class="muted" style="margin-top: 6px;">
+              Works globally across any controllers in DCS VR. Hold Modifier first, then press Trigger (leave Modifier empty for a single button).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Hardware Connection &amp; Calibration</h2>
+          </div>
+          <div class="btn-row" style="margin-bottom: 12px;">
+            <select id="hw-port" style="min-width: 190px;"></select>
+            <button id="btn-refresh-ports" class="btn">Scan Ports</button>
+            <button id="btn-connect" class="btn btn-primary">Connect</button>
+            <button id="btn-disconnect" class="btn">Disconnect</button>
+          </div>
+          <div id="hw-error" class="muted" style="color: #fca5a5; margin-bottom: 10px;"></div>
+
+          <div class="field">
+            <div class="field-head"><span>Minimum Angle (Relaxed / Slack)</span><span id="lbl-hw-min" class="field-val"></span></div>
+            <input type="range" id="hw-min" min="0" max="170" step="1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Neutral Angle (1G Level Flight)</span><span id="lbl-hw-neu" class="field-val"></span></div>
+            <input type="range" id="hw-neu" min="0" max="180" step="1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Maximum Angle (Peak Pull Tension)</span><span id="lbl-hw-max" class="field-val"></span></div>
+            <input type="range" id="hw-max" min="10" max="180" step="1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Max Servo Speed (deg/s)</span><span id="lbl-hw-speed" class="field-val"></span></div>
+            <input type="range" id="hw-speed" min="30" max="360" step="5" />
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="hw-inverted" /> Inverted Arms (physical L/R swapped)</label>
+            <label><input type="checkbox" id="hw-autoconnect" /> Auto-connect on startup</label>
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin: 14px 0;" />
+          <div class="gauge-title" style="margin-bottom: 8px;">Quick Bench Tests (No DCS Needed)</div>
+          <div class="btn-row">
+            <button class="btn" data-test="sweep">Calibration Sweep</button>
+            <button class="btn" data-test="buffet">Test Stall Buffet</button>
+            <button class="btn" data-test="gunfire">Test .50 Cal Burst</button>
+            <button class="btn" data-test="touchdown">Test Touchdown</button>
+            <button class="btn btn-danger" data-test="stop">Stop</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Virtual Flight Sandbox (Test Without DCS)</h2>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+              <input type="checkbox" id="sb-enabled" /> Enable Sandbox
+            </label>
+          </div>
+          <p class="muted" style="margin-top:0;">
+            Turn on Sandbox Mode to sit in your rig and sweep virtual G, AoA buffet, roll, slip, and gunfire live while comparing the 3 Vertical G modes.
+          </p>
+          <div class="field">
+            <div class="field-head"><span>Virtual Vertical G (Ny)</span><span id="lbl-sb-g" class="field-val"></span></div>
+            <input type="range" id="sb-ay" min="-2.0" max="7.0" step="0.1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Virtual Angle of Attack (deg)</span><span id="lbl-sb-aoa" class="field-val"></span></div>
+            <input type="range" id="sb-aoa" min="0" max="22" step="0.5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Virtual Airspeed IAS (kts)</span><span id="lbl-sb-ias" class="field-val"></span></div>
+            <input type="range" id="sb-ias" min="0" max="380" step="5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Virtual Roll Rate (deg/s)</span><span id="lbl-sb-roll" class="field-val"></span></div>
+            <input type="range" id="sb-roll" min="-180" max="180" step="5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Virtual Slip Ball</span><span id="lbl-sb-slip" class="field-val"></span></div>
+            <input type="range" id="sb-slip" min="-1.0" max="1.0" step="0.05" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>Virtual Surge / Braking (G)</span><span id="lbl-sb-ax" class="field-val"></span></div>
+            <input type="range" id="sb-ax" min="-1.5" max="1.5" step="0.05" />
+          </div>
+          <div class="btn-row" style="margin-top: 8px;">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="sb-ground" /> On Ground (WoW)</label>
+            <button id="btn-sb-fire" class="btn btn-primary">Hold to Fire Guns</button>
+            <button id="btn-sb-reset" class="btn">Reset to 1G Cruise</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DCS Setup -->
+    <section id="tab-dcs" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>One-Click DCS Export.lua Installer</h2>
+          <button id="btn-refresh-dcs" class="btn">Re-Scan Saved Games</button>
+        </div>
+        <p class="muted" style="margin-top:0;">
+          Safely backs up your existing <code>Export.lua</code>, copies <code>FlightTensionerExport.lua</code> into <code>Scripts\</code>, and appends a single non-destructive <code>pcall</code> line that preserves SRS, Tacview, SimHub, and SimShaker. Uses ownship export only (multiplayer server friendly).
+        </p>
+        <div id="dcs-targets"></div>
+        <div class="inline-form">
+          <input type="text" id="dcs-custom-path" placeholder="Custom Saved Games\DCS folder path (optional)" style="flex:1; min-width:260px;" />
+          <button id="btn-dcs-custom-install" class="btn">Install to Custom Folder</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Live Raw DCS Telemetry Inspector (UDP :29765)</h2>
+          <span id="val-pkt-count" class="muted" style="font-family:var(--mono);">Packets: 0</span>
+        </div>
+        <div class="raw-grid" id="raw-telemetry-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>

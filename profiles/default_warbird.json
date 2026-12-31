@@ -1,0 +1,79 @@
+{
+  "id": "default_warbird",
+  "name": "Default Warbird",
+  "description": "Balanced WWII prop fighter fallback profile (Spitfire, Bf 109, Fw 190, Mosquito, F4U Corsair, etc.).",
+  "auto_match_patterns": [],
+  "master_gain": 1.0,
+  "soft_limiter_threshold": 0.85,
+  "vertical_g": {
+    "enabled": true,
+    "mode": "pos_tighten_neg_relax",
+    "pos_max_g": 6.0,
+    "neg_max_g": -1.5,
+    "pos_gain": 0.85,
+    "neg_gain": 0.70,
+    "deadzone_g": 0.12,
+    "curve": 0.20,
+    "smoothing": 0.12
+  },
+  "roll_slip": {
+    "enabled": true,
+    "roll_gain": 0.28,
+    "roll_max_deg_s": 140.0,
+    "roll_invert": false,
+    "slip_gain": 0.25,
+    "slip_max_g": 0.60,
+    "slip_invert": false,
+    "tighten_only": true,
+    "deadzone": 0.06,
+    "smoothing": 0.18
+  },
+  "air_surge": {
+    "enabled": true,
+    "gain": 0.22,
+    "max_g": 0.80,
+    "invert": false,
+    "deadzone_g": 0.04,
+    "smoothing": 0.20
+  },
+  "ground": {
+    "enabled": true,
+    "braking_gain": 0.75,
+    "braking_max_g": 1.20,
+    "braking_invert": false,
+    "touchdown_gain": 0.65,
+    "touchdown_max_sink_ms": 4.5,
+    "runway_rumble_enabled": true,
+    "runway_rumble_max_amp_deg": 3,
+    "runway_rumble_min_freq_hz": 6,
+    "runway_rumble_max_freq_hz": 18,
+    "runway_rumble_max_kts": 95.0
+  },
+  "aoa_buffet": {
+    "enabled": true,
+    "onset_deg": 12.5,
+    "max_deg": 17.0,
+    "min_ias_kts": 45.0,
+    "min_freq_hz": 10,
+    "max_freq_hz": 20,
+    "min_amp_deg": 1,
+    "max_amp_deg": 5,
+    "slip_asymmetry_gain": 0.45,
+    "headroom_protection": true
+  },
+  "weapons": {
+    "gunfire_enabled": true,
+    "gunfire_recoil_gain": 0.18,
+    "gunfire_freq_hz": 18,
+    "gunfire_amp_deg": 3,
+    "ordnance_thump_enabled": true,
+    "ordnance_thump_gain": 0.35
+  },
+  "engine": {
+    "enabled": true,
+    "max_amp_deg": 1,
+    "idle_freq_hz": 9,
+    "ground_only": true,
+    "max_rpm_pct": 55.0
+  }
+}

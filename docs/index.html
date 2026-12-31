@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAIRA FlightTensioner — DCS World Warbird G-Tensioner Controller &amp; Build Guide</title>
+  <meta name="description" content="Open-source DCS World flight-simulator controller and hardware build guide for the DIY MAIRA G-Tensioner seatbelt tensioner — built for WWII warbirds and VR." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-badge">G</span>
+        <span>MAIRA FlightTensioner</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#why">Why Flight-Native</a>
+        <a href="#cues">5-Layer Model</a>
+        <a href="#hardware">Hardware Build</a>
+        <a href="#software">Software Setup</a>
+        <a href="#protocol">Protocol</a>
+        <a href="https://github.com/boatmpls/maira-flight-tensioner" class="btn btn-sm btn-primary" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">DCS World &bull; WWII Warbirds &bull; VR Ready &bull; Open Source (MIT)</div>
+      <h1>Flight-Native G-Tensioning for the <span>MAIRA G-Tensioner</span></h1>
+      <p class="hero-lead">
+        A dedicated, 100 Hz standalone Windows controller that drives Marvin Herbold's DIY MAIRA G-Tensioner hardware directly from DCS World <code>Export.lua</code> telemetry — replacing sim-racing heave/sway compromises with true 1G-referenced flight G-loads, high-AoA stall buffet, landing cues, gunfire recoil, and a cross-device HOTAS Harness Release modifier.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.com/boatmpls/maira-flight-tensioner" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+        <a href="#hardware" class="btn">Hardware Build &amp; Wiring Guide</a>
+        <a href="#software" class="btn">Install &amp; DCS Setup</a>
+      </div>
+
+      <div class="hero-pills">
+        <span class="pill ok">Zero Firmware Reflash (Stock SBT.ino)</span>
+        <span class="pill info">No SimHub Required</span>
+        <span class="pill">100 Hz Direct UDP Telemetry</span>
+        <span class="pill">MP-Safe Ownship Export</span>
+        <span class="pill">P-51D &amp; P-47D Presets Included</span>
+      </div>
+
+      <!-- Architecture Signal Flow SVG -->
+      <div class="diagram-box" aria-label="System Architecture Signal Flow">
+        <svg viewBox="0 0 980 150" width="980" height="150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+            </marker>
+          </defs>
+
+          <!-- Box 1 -->
+          <rect x="10" y="24" width="195" height="102" rx="10" fill="#131b2c" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="107" y="54" fill="#7dd3fc" font-size="13" font-weight="700" text-anchor="middle">DCS World</text>
+          <text x="107" y="75" fill="#93a4be" font-size="11.5" text-anchor="middle">FlightTensionerExport.lua</text>
+          <text x="107" y="95" fill="#93a4be" font-size="11" text-anchor="middle">G, AoA, IAS, Roll, Slip,</text>
+          <text x="107" y="111" fill="#93a4be" font-size="11" text-anchor="middle">WoW, Guns, RPM (UDP)</text>
+
+          <line x1="205" y1="75" x2="255" y2="75" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+          <text x="230" y="65" fill="#fcd34d" font-size="10.5" text-anchor="middle" font-family="Consolas, monospace">100 Hz</text>
+
+          <!-- Box 2 -->
+          <rect x="260" y="18" width="235" height="114" rx="10" fill="#131b2c" stroke="#f59e0b" stroke-width="1.8" />
+          <text x="377" y="46" fill="#fcd34d" font-size="13.5" font-weight="700" text-anchor="middle">5-Layer Warbird Mixer</text>
+          <text x="377" y="68" fill="#e6edf7" font-size="11.5" text-anchor="middle">1G Vertical G + Roll/Slip Diff</text>
+          <text x="377" y="86" fill="#e6edf7" font-size="11.5" text-anchor="middle">AoA Stall Buffet + Headroom Guard</text>
+          <text x="377" y="104" fill="#e6edf7" font-size="11.5" text-anchor="middle">Ground/Air + Guns + Release Keybind</text>
+          <text x="377" y="122" fill="#86efac" font-size="10.5" text-anchor="middle" font-family="Consolas, monospace">Web UI (:8765) + Windows Tray</text>
+
+          <line x1="495" y1="75" x2="555" y2="75" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+          <text x="525" y="63" fill="#fcd34d" font-size="10" text-anchor="middle" font-family="Consolas, monospace">SL/EL ASCII</text>
+          <text x="525" y="92" fill="#93a4be" font-size="10" text-anchor="middle" font-family="Consolas, monospace">115200 baud</text>
+
+          <!-- Box 3 -->
+          <rect x="560" y="24" width="185" height="102" rx="10" fill="#131b2c" stroke="#22c55e" stroke-width="1.5" />
+          <text x="652" y="54" fill="#86efac" font-size="13" font-weight="700" text-anchor="middle">Arduino Nano</text>
+          <text x="652" y="76" fill="#93a4be" font-size="11.5" text-anchor="middle">Stock MAIRA SBT.ino</text>
+          <text x="652" y="95" fill="#93a4be" font-size="11" text-anchor="middle">50 Hz Sine Overlay +</text>
+          <text x="652" y="111" fill="#93a4be" font-size="11" text-anchor="middle">Velocity Limiter (D10/D9)</text>
+
+          <line x1="745" y1="75" x2="795" y2="75" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+
+          <!-- Box 4 -->
+          <rect x="800" y="24" width="170" height="102" rx="10" fill="#131b2c" stroke="#263552" stroke-width="1.5" />
+          <text x="885" y="56" fill="#e6edf7" font-size="13" font-weight="700" text-anchor="middle">Dual DS51150</text>
+          <text x="885" y="77" fill="#93a4be" font-size="11.5" text-anchor="middle">12V 180&deg; Digital Servos</text>
+          <text x="885" y="98" fill="#fcd34d" font-size="11" text-anchor="middle">Left &amp; Right Shoulder</text>
+          <text x="885" y="113" fill="#fcd34d" font-size="11" text-anchor="middle">Harness Straps</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Flight-Native -->
+  <section id="why" class="alt">
+    <div class="container">
+      <div class="section-kicker">The Problem With Sim-Racing Plugins</div>
+      <h2>Why Flight Sims Need a Different Tensioner Model</h2>
+      <p class="section-intro">
+        The MAIRA G-Tensioner hardware is phenomenal, but racing plugins only consume car-oriented <code>Surge</code>, <code>Sway</code>, <code>Heave</code>, and <code>ABSActive</code> channels. Aircraft physics work completely differently:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Flight Sensation</th>
+              <th>Sim-Racing Plugin</th>
+              <th>MAIRA FlightTensioner (DCS Flight-Native)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1G Level Cruise</strong></td>
+              <td>Symmetric heave centered at <code>0G</code>; fights the aircraft's constant <code>+1.0G</code> gravity vector.</td>
+              <td>Anchored at <strong><code>+1.0G</code> = Neutral</strong>, with asymmetric <code>+1G &rarr; +6.5G</code> pull and distinct <code>&lt;1G</code> unloading.</td>
+            </tr>
+            <tr>
+              <td><strong>Coordinated Dogfight Turn</strong></td>
+              <td>Expects lateral cornering Sway — which is nearly <code>0G</code> in a coordinated banked aircraft turn.</td>
+              <td>Pulls both straps down into the seat via vertical G (<code>Ny</code>), with subtle L/R cues on roll rate and uncoordinated slip.</td>
+            </tr>
+            <tr>
+              <td><strong>Accelerated Stall Buffet</strong></td>
+              <td>Arduino's 50 Hz vibration engine only triggers on car ABS (never fires in DCS).</td>
+              <td>Drives progressive <strong>high-AoA stall buffet</strong> tuned to each warbird's airfoil — feel the stall edge in VR without looking down.</td>
+            </tr>
+            <tr>
+              <td><strong>Takeoff &amp; Landing</strong></td>
+              <td>One racing surge scale is either dead in the air or slams the servos on wheel braking.</td>
+              <td>Automatic <strong>Weight-on-Wheels</strong> crossfade: dedicated braking surge, sink-rate touchdown thump, and runway rumble.</td>
+            </tr>
+            <tr>
+              <td><strong>Checking Six in VR</strong></td>
+              <td>No quick harness unlock lever.</td>
+              <td><strong>Cross-device Harness Release</strong> (e.g., hold HOTAS modifier + press button-box switch) unwinds to your custom slack angle.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Layer Model -->
+  <section id="cues">
+    <div class="container">
+      <div class="section-kicker">Flight Cue Architecture</div>
+      <h2>5-Layer Warbird Cue Engine</h2>
+      <p class="section-intro">
+        Every cue runs in a dedicated 100 Hz control loop (matching <code>SBT.ino</code>'s 10 ms motion tick) with live tuning in the dark-mode web dashboard and preloaded real-airfoil presets.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Layer 1 &bull; Vertical G</div>
+          <h3>Asymmetric 1G-Referenced Pull</h3>
+          <p>
+            Three live-switchable modes in the UI with a real-time transfer curve graph: <strong>+G Tighten / &lt;1G Relax</strong> (default), <strong>Both +G &amp; Neg-G Tighten</strong> (feel hanging in the straps inverted), or <strong>Neg-G / Pushover Only</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Layer 2 &bull; Stall Edge</div>
+          <h3>High-AoA Stall Buffet</h3>
+          <p>
+            Airborne &amp; IAS-gated progressive vibration via <code>SBT.ino</code>'s sine generator. Tuned per wing: <strong>P-51D</strong> (<code>11.5&deg;&rarr;15.5&deg;</code> laminar snap) and <strong>P-47D</strong> (<code>13.5&deg;&rarr;18.5&deg;</code> heavy shudder), with slip wing-drop bias and max-angle headroom protection.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Layer 3 &bull; L/R Differential</div>
+          <h3>Roll Rate &amp; Sideslip Cues</h3>
+          <p>
+            Maps angular roll velocity and the slip ball / lateral G into independent Left/Right shoulder tension — with <strong>Tighten-Only</strong> mode so one strap pulls firm while the opposite holds steady.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Layer 4 &bull; Air / Ground</div>
+          <h3>Touchdown, Braking &amp; Runway</h3>
+          <p>
+            Detects landing gear strut compression (Weight-on-Wheels) to crossfade smoothly into taildragger wheel-braking surge, a damped impact thump scaled to sink rate, and speed-scaled runway rumble.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Layer 5 &bull; Combat &amp; Engine</div>
+          <h3>.50 Cal Recoil &amp; Ordnance</h3>
+          <p>
+            Detects shell decrements (plus muzzle-flash fallback for Unlimited Ammo) for punchy 6&times;.50 / 8&times;.50 bursts, bomb/rocket release thumps, and subtle ground-only engine idle hum with phase-safe priority arbitration.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">VR Ergonomics</div>
+          <h3>HOTAS Modifier Harness Release</h3>
+          <p>
+            Bind an optional <strong>Modifier</strong> (e.g., hold VKB HOTAS button) + <strong>Trigger</strong> (e.g., Gear-Falcon button box or keyboard key) in Toggle or Hold mode. Unwinds below flight <code>Min</code> with zero EEPROM wear and smoothly re-engages over 0.35s.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware Build Guide -->
+  <section id="hardware" class="alt">
+    <div class="container">
+      <div class="section-kicker">Build Documentation</div>
+      <h2>Hardware Build, Wiring &amp; Firmware Flashing</h2>
+      <p class="section-intro">
+        MAIRA FlightTensioner runs directly on the DIY <strong>MAIRA G-Tensioner</strong> hardware with zero firmware modifications.
+      </p>
+
+      <div class="callout info">
+        <strong>Credit &amp; Official Mechanical Files:</strong> The 3D-printable brackets, tensioner arms, mechanical assembly instructions, and <code>SBT.ino</code> Arduino firmware are created and maintained by <strong>Marvin Herbold</strong>. Get the official mechanical build guide and <code>SBT.ino</code> sketch at
+        <a href="https://mairapp.com/home/maira-g-tensioner/" target="_blank" rel="noopener"><strong>mairapp.com/home/maira-g-tensioner</strong></a>.
+      </div>
+
+      <h3>1. Electronics Bill of Materials</h3>
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Specification</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Arduino Nano</strong></td>
+              <td>1&times; ATmega328P (CH340 or FTDI USB-Serial)</td>
+              <td>Connects to PC via USB (`115200` baud). Auto-discovered by FlightTensioner.</td>
+            </tr>
+            <tr>
+              <td><strong>Digital Servos</strong></td>
+              <td>2&times; DS51150 12V High-Torque Servos (180&deg;)</td>
+              <td><code>500&ndash;2500 &micro;s</code> PWM pulse width, <code>1500 &micro;s</code> center (90.0&deg;).</td>
+            </tr>
+            <tr>
+              <td><strong>12V Power Supply</strong></td>
+              <td>1&times; 12V DC PSU (20A+ recommended)</td>
+              <td>Sustained 5&ndash;6G dogfight loads draw high current. <strong>Never power servos from Arduino 5V.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Harness &amp; 3D Mounts</strong></td>
+              <td>4-point / 5-point shoulder harness + printed arms</td>
+              <td>3D-print parts and mechanical mounting per <a href="https://mairapp.com/home/maira-g-tensioner/" target="_blank" rel="noopener">mairapp.com</a>.</td>
+            </tr>
+            <tr>
+              <td><strong>Wiring &amp; Cooling</strong></td>
+              <td>14&ndash;16 AWG power wire, signal leads, optional 12V fan</td>
+              <td>Tie 12V PSU ground, both servo grounds, and Arduino <code>GND</code> together.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Wiring Schematic (<code>SBT.ino</code> Default Pinout)</h3>
+      <div class="diagram-box" style="margin-bottom: 18px;" aria-label="Arduino Nano and Dual DS51150 Wiring Schematic">
+        <svg viewBox="0 0 960 320" width="960" height="320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">
+          <!-- PC USB -->
+          <rect x="20" y="34" width="140" height="72" rx="10" fill="#131b2c" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="90" y="64" fill="#7dd3fc" font-size="13" font-weight="700" text-anchor="middle">PC USB Port</text>
+          <text x="90" y="84" fill="#93a4be" font-size="11" text-anchor="middle">5V Logic + Serial</text>
+
+          <!-- USB Line -->
+          <line x1="160" y1="70" x2="245" y2="70" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="202" y="60" fill="#7dd3fc" font-size="10.5" text-anchor="middle" font-family="Consolas, monospace">USB</text>
+
+          <!-- Arduino Nano -->
+          <rect x="245" y="24" width="215" height="145" rx="10" fill="#131b2c" stroke="#22c55e" stroke-width="1.8" />
+          <text x="352" y="50" fill="#86efac" font-size="14" font-weight="700" text-anchor="middle">Arduino Nano</text>
+          <text x="352" y="68" fill="#93a4be" font-size="11" text-anchor="middle">Flashed with SBT.ino</text>
+
+          <!-- Pins on Nano -->
+          <rect x="405" y="82" width="46" height="22" rx="4" fill="#1e293b" stroke="#f59e0b" />
+          <text x="428" y="97" fill="#fcd34d" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">D10</text>
+
+          <rect x="405" y="112" width="46" height="22" rx="4" fill="#1e293b" stroke="#f59e0b" />
+          <text x="428" y="127" fill="#fcd34d" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">D9</text>
+
+          <rect x="320" y="138" width="54" height="22" rx="4" fill="#1e293b" stroke="#94a3b8" />
+          <text x="347" y="153" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">GND</text>
+
+          <!-- 12V PSU -->
+          <rect x="20" y="196" width="205" height="96" rx="10" fill="#131b2c" stroke="#ef4444" stroke-width="1.8" />
+          <text x="122" y="226" fill="#fca5a5" font-size="13.5" font-weight="700" text-anchor="middle">12V DC Power Supply</text>
+          <text x="122" y="246" fill="#93a4be" font-size="11.5" text-anchor="middle">20A+ High Current</text>
+          <text x="122" y="266" fill="#fca5a5" font-size="10.5" text-anchor="middle">Servos ONLY (not Arduino 5V!)</text>
+
+          <!-- Left Servo -->
+          <rect x="690" y="24" width="245" height="106" rx="10" fill="#131b2c" stroke="#f59e0b" stroke-width="1.8" />
+          <text x="812" y="52" fill="#fcd34d" font-size="13.5" font-weight="700" text-anchor="middle">Left DS51150 Servo</text>
+          <text x="812" y="72" fill="#93a4be" font-size="11" text-anchor="middle">Signal (Yellow/White) &larr; D10</text>
+          <text x="812" y="90" fill="#fca5a5" font-size="11" text-anchor="middle">Power (Red) &larr; +12V PSU</text>
+          <text x="812" y="108" fill="#cbd5e1" font-size="11" text-anchor="middle">Ground (Black/Brown) &larr; Common GND</text>
+
+          <!-- Right Servo -->
+          <rect x="690" y="176" width="245" height="106" rx="10" fill="#131b2c" stroke="#f59e0b" stroke-width="1.8" />
+          <text x="812" y="204" fill="#fcd34d" font-size="13.5" font-weight="700" text-anchor="middle">Right DS51150 Servo</text>
+          <text x="812" y="224" fill="#93a4be" font-size="11" text-anchor="middle">Signal (Yellow/White) &larr; D9</text>
+          <text x="812" y="242" fill="#fca5a5" font-size="11" text-anchor="middle">Power (Red) &larr; +12V PSU</text>
+          <text x="812" y="260" fill="#cbd5e1" font-size="11" text-anchor="middle">Ground (Black/Brown) &larr; Common GND</text>
+
+          <!-- Signal Wires (Amber) -->
+          <polyline points="451,93 565,93 565,68 690,68" fill="none" stroke="#f59e0b" stroke-width="2.4" />
+          <text x="530" y="84" fill="#fcd34d" font-size="10.5" font-family="Consolas, monospace">PWM Left</text>
+
+          <polyline points="451,123 545,123 545,220 690,220" fill="none" stroke="#f59e0b" stroke-width="2.4" />
+          <text x="502" y="116" fill="#fcd34d" font-size="10.5" font-family="Consolas, monospace">PWM Right</text>
+
+          <!-- +12V Power Bus (Red) -->
+          <polyline points="225,225 605,225 605,86 690,86" fill="none" stroke="#ef4444" stroke-width="3" />
+          <polyline points="605,225 605,238 690,238" fill="none" stroke="#ef4444" stroke-width="3" />
+          <circle cx="605" cy="225" r="4.5" fill="#ef4444" />
+          <text x="415" y="218" fill="#fca5a5" font-size="11" font-weight="700" font-family="Consolas, monospace">+12V HIGH-CURRENT POWER RAIL</text>
+
+          <!-- Common Ground Bus (Dashed Silver) -->
+          <polyline points="225,274 640,274 640,104 690,104" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="7 4" />
+          <polyline points="640,274 640,256 690,256" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="7 4" />
+          <polyline points="347,160 347,274" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="7 4" />
+          <circle cx="347" cy="274" r="4.5" fill="#e2e8f0" />
+          <circle cx="640" cy="256" r="4.5" fill="#e2e8f0" />
+          <text x="492" y="294" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">COMMON GROUND (PSU GND + NANO GND + SERVO GNDs)</text>
+        </svg>
+      </div>
+
+      <div class="callout danger">
+        <strong>Critical Electrical Safety:</strong> Always tie <strong>Arduino <code>GND</code></strong>, <strong>12V PSU <code>&minus;</code> (GND)</strong>, and <strong>both servo ground wires</strong> together into a common ground. Never feed <code>+12V</code> into the Arduino's <code>5V</code> or signal pins.
+      </div>
+
+      <h3>3. Flashing <code>SBT.ino</code> &amp; Safe Mechanical Centering</h3>
+      <div class="steps">
+        <div class="step">
+          <strong>Flash <code>SBT.ino</code> via Arduino IDE</strong>
+          <p>Open Marvin's <code>SBT.ino</code> in Arduino IDE &rarr; select <strong>Board: Arduino Nano</strong> (use <em>ATmega328P (Old Bootloader)</em> if using a CH340 clone) &rarr; select COM port &rarr; <strong>Upload</strong>.</p>
+        </div>
+        <div class="step">
+          <strong>Verify Handshake in Serial Monitor</strong>
+          <p>Set Serial Monitor to <code>115200</code> baud (Newline), send <code>WHAT ARE YOU?</code>, and confirm the Nano responds <code>MAIRA SBT</code>.</p>
+        </div>
+        <div class="step">
+          <strong>Center Arms Before Tightening Under Load</strong>
+          <p>Keep servo arms detached at first power-on. Open FlightTensioner's <strong>Calibration &amp; Sandbox Test</strong> tab, enable Sandbox at <code>1.0G</code> (<code>90&deg;</code> Neutral), bolt on your arms in their centered neutral geometry, and run <strong>Calibration Sweep</strong> unstrapped before strapping in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Software Setup -->
+  <section id="software">
+    <div class="container">
+      <div class="section-kicker">Windows &amp; DCS World Setup</div>
+      <h2>Install &amp; Fly in Under 5 Minutes</h2>
+      <p class="section-intro">
+        Requires Windows 10/11 and Python 3.10+ (with <em>Add Python to PATH</em> checked). Close SimHub or MAIRA so your Arduino COM port is free.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Clone &amp; Install Dependencies</h3>
+          <pre><code>git clone https://github.com/boatmpls/maira-flight-tensioner.git
+cd maira-flight-tensioner
+python -m pip install --user -r requirements.txt</code></pre>
+          <p>Launch via <code>launch_flight_tensioner.bat</code> (minimizes console and runs in the Windows system tray) or <code>launch_tray_silent.vbs</code>. Dashboard opens at <code>http://127.0.0.1:8765</code>.</p>
+        </div>
+
+        <div class="card">
+          <h3>2. One-Click DCS <code>Export.lua</code> Hook</h3>
+          <p style="margin-bottom: 10px;">
+            Open the <strong>DCS Export Setup</strong> tab and click <strong>Install Hook</strong> next to your <code>Saved Games\DCS</code> (or <code>DCS.openbeta</code>) folder.
+          </p>
+          <p>
+            Automatically creates a timestamped backup of <code>Export.lua</code> and safely chains onto SRS, Tacview, SimHub, and SimShaker. Uses ownship export only (<code>allow_ownship_export</code>), so it works on standard multiplayer warbird servers.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>3. Set Up Harness Release + HOTAS Modifier</h3>
+          <p>
+            On <strong>Calibration &amp; Sandbox Test</strong>, click <strong>Bind Modifier</strong> and press your HOTAS pinky/paddle button (verify the green <code>MODIFIER HELD</code> badge lights up), then click <strong>Bind Trigger</strong> and press your button-box switch or key. Click <strong>Release Harness</strong> and drag <strong>Release Angle</strong> while strapped in to dial in exact check-six slack.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>4. Fly &amp; Fine-Tune Live (VR Friendly)</h3>
+          <p>
+            Jump into a <strong>P-51D Mustang</strong> or <strong>P-47D Thunderbolt</strong> — profiles auto-switch from DCS aircraft names. Use <strong>Master Gain</strong> for overall strength, clone profiles for Spitfire / Bf 109 / Fw 190 / Corsair, or pass <code>--lan</code> to tune live from a phone/tablet while wearing your VR headset.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Protocol Reference -->
+  <section id="protocol" class="alt">
+    <div class="container">
+      <div class="section-kicker">Technical Reference</div>
+      <h2><code>SBT.ino</code> Serial Protocol (115200 8N1)</h2>
+      <p class="section-intro">
+        FlightTensioner honors every safety and EEPROM detail of <code>SBT.ino</code>: calibration commands are only sent on connect/edit, duplicate vibration commands are suppressed to preserve sine phase, and firmware <code>AL</code> is set to <code>min(min_deg, release_deg)</code> so Harness Release never wears EEPROM.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>Format</th>
+              <th>Function</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Identity</strong></td>
+              <td><code>WHAT ARE YOU?</code></td>
+              <td>Replies <code>MAIRA SBT</code> (auto-retried over 3.2s to handle CH340 DTR reset).</td>
+            </tr>
+            <tr>
+              <td><strong>Target Position</strong></td>
+              <td><code>SLxxxxRyyyy</code></td>
+              <td>Left/Right target in tenths of a degree (<code>0000&ndash;1800</code>), streamed at 100 Hz.</td>
+            </tr>
+            <tr>
+              <td><strong>Vibration Overlay</strong></td>
+              <td><code>ELXXxxRYYyy</code></td>
+              <td>Per-arm sine wave: <code>XX</code> = <code>00&ndash;50</code> Hz, <code>xx</code> = <code>00&ndash;60&deg;</code> amplitude (sent only on change).</td>
+            </tr>
+            <tr>
+              <td><strong>Calibration (EEPROM)</strong></td>
+              <td><code>AL</code> / <code>BL</code> / <code>NL</code> / <code>ML</code> / <code>IL</code></td>
+              <td>Min limit, Max limit, Neutral, Max speed (<code>0050&ndash;5000</code> tenths-&deg;/s), and Inverted Arms flag.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>MAIRA FlightTensioner</strong> &mdash; Open Source under the <a href="https://github.com/boatmpls/maira-flight-tensioner/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.
+        <br />
+        Hardware design &amp; <code>SBT.ino</code> firmware by <strong>Marvin Herbold</strong> (<a href="https://mairapp.com/home/maira-g-tensioner/" target="_blank" rel="noopener">mairapp.com</a>).
+      </div>
+      <div style="display:flex; gap:14px;">
+        <a href="https://github.com/boatmpls/maira-flight-tensioner" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/boatmpls/maira-flight-tensioner/blob/main/docs/hardware-build.md" target="_blank" rel="noopener">Markdown Build Guide</a>
+        <a href="https://github.com/boatmpls/maira-flight-tensioner/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

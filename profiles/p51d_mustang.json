@@ -1,0 +1,83 @@
+{
+  "id": "p51d_mustang",
+  "name": "P-51D Mustang",
+  "description": "Tuned for the P-51D laminar-flow wing: crisp pre-stall buffet onset at 11.5 deg before the ~16 deg accelerated snap, progressive 1G-6G dogfight pull, and 6x .50 cal recoil.",
+  "auto_match_patterns": [
+    "P-51D",
+    "TF-51D",
+    "P-51"
+  ],
+  "master_gain": 1.0,
+  "soft_limiter_threshold": 0.85,
+  "vertical_g": {
+    "enabled": true,
+    "mode": "pos_tighten_neg_relax",
+    "pos_max_g": 6.1,
+    "neg_max_g": -1.5,
+    "pos_gain": 0.88,
+    "neg_gain": 0.72,
+    "deadzone_g": 0.12,
+    "curve": 0.22,
+    "smoothing": 0.1
+  },
+  "roll_slip": {
+    "enabled": true,
+    "roll_gain": 0.28,
+    "roll_max_deg_s": 140.0,
+    "roll_invert": false,
+    "slip_gain": 0.26,
+    "slip_max_g": 0.55,
+    "slip_invert": false,
+    "tighten_only": true,
+    "deadzone": 0.06,
+    "smoothing": 0.16
+  },
+  "air_surge": {
+    "enabled": true,
+    "gain": 0.22,
+    "max_g": 0.75,
+    "invert": false,
+    "deadzone_g": 0.04,
+    "smoothing": 0.18
+  },
+  "ground": {
+    "enabled": true,
+    "braking_gain": 0.75,
+    "braking_max_g": 1.15,
+    "braking_invert": false,
+    "touchdown_gain": 0.65,
+    "touchdown_max_sink_ms": 4.2,
+    "runway_rumble_enabled": true,
+    "runway_rumble_max_amp_deg": 3,
+    "runway_rumble_min_freq_hz": 6,
+    "runway_rumble_max_freq_hz": 18,
+    "runway_rumble_max_kts": 95.0
+  },
+  "aoa_buffet": {
+    "enabled": true,
+    "onset_deg": 11.5,
+    "max_deg": 15.5,
+    "min_ias_kts": 50.0,
+    "min_freq_hz": 11,
+    "max_freq_hz": 21,
+    "min_amp_deg": 1,
+    "max_amp_deg": 5,
+    "slip_asymmetry_gain": 0.5,
+    "headroom_protection": true
+  },
+  "weapons": {
+    "gunfire_enabled": true,
+    "gunfire_recoil_gain": 0.16,
+    "gunfire_freq_hz": 19,
+    "gunfire_amp_deg": 3,
+    "ordnance_thump_enabled": true,
+    "ordnance_thump_gain": 0.35
+  },
+  "engine": {
+    "enabled": true,
+    "max_amp_deg": 1,
+    "idle_freq_hz": 9,
+    "ground_only": true,
+    "max_rpm_pct": 52.0
+  }
+}

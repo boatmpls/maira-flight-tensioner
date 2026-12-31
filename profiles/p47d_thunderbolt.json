@@ -1,0 +1,82 @@
+{
+  "id": "p47d_thunderbolt",
+  "name": "P-47D Thunderbolt",
+  "description": "Tuned for the Jug's thick Republic S-3 airfoil and heavy airframe: deeper progressive stall shudder from 13.5-18.5 deg AoA, 6.5G high-speed dive pullout curve, and punchy 8x .50 cal recoil.",
+  "auto_match_patterns": [
+    "P-47D",
+    "P-47"
+  ],
+  "master_gain": 1.0,
+  "soft_limiter_threshold": 0.85,
+  "vertical_g": {
+    "enabled": true,
+    "mode": "pos_tighten_neg_relax",
+    "pos_max_g": 6.5,
+    "neg_max_g": -1.5,
+    "pos_gain": 0.90,
+    "neg_gain": 0.70,
+    "deadzone_g": 0.12,
+    "curve": 0.18,
+    "smoothing": 0.12
+  },
+  "roll_slip": {
+    "enabled": true,
+    "roll_gain": 0.26,
+    "roll_max_deg_s": 130.0,
+    "roll_invert": false,
+    "slip_gain": 0.24,
+    "slip_max_g": 0.60,
+    "slip_invert": false,
+    "tighten_only": true,
+    "deadzone": 0.06,
+    "smoothing": 0.18
+  },
+  "air_surge": {
+    "enabled": true,
+    "gain": 0.24,
+    "max_g": 0.80,
+    "invert": false,
+    "deadzone_g": 0.04,
+    "smoothing": 0.20
+  },
+  "ground": {
+    "enabled": true,
+    "braking_gain": 0.80,
+    "braking_max_g": 1.25,
+    "braking_invert": false,
+    "touchdown_gain": 0.72,
+    "touchdown_max_sink_ms": 4.8,
+    "runway_rumble_enabled": true,
+    "runway_rumble_max_amp_deg": 4,
+    "runway_rumble_min_freq_hz": 6,
+    "runway_rumble_max_freq_hz": 17,
+    "runway_rumble_max_kts": 100.0
+  },
+  "aoa_buffet": {
+    "enabled": true,
+    "onset_deg": 13.5,
+    "max_deg": 18.5,
+    "min_ias_kts": 52.0,
+    "min_freq_hz": 9,
+    "max_freq_hz": 18,
+    "min_amp_deg": 1,
+    "max_amp_deg": 6,
+    "slip_asymmetry_gain": 0.45,
+    "headroom_protection": true
+  },
+  "weapons": {
+    "gunfire_enabled": true,
+    "gunfire_recoil_gain": 0.24,
+    "gunfire_freq_hz": 17,
+    "gunfire_amp_deg": 4,
+    "ordnance_thump_enabled": true,
+    "ordnance_thump_gain": 0.42
+  },
+  "engine": {
+    "enabled": true,
+    "max_amp_deg": 1,
+    "idle_freq_hz": 8,
+    "ground_only": true,
+    "max_rpm_pct": 55.0
+  }
+}
