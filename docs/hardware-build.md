@@ -7,6 +7,15 @@ MAIRA FlightTensioner is a DCS World flight-sim software controller designed for
 
 This document summarizes the electronics bill of materials, wiring pinout, firmware flashing steps, serial protocol, and safe first-time calibration for flight-sim use.
 
+### Example DCS Warbird Rig Installation
+
+| Full Cockpit & Custom 2-Point WWII Harness | Under-Seat MAIRA G-Tensioner Close-Up |
+| :---: | :---: |
+| ![WWII Cockpit and 2-Point Canvas Harness](assets/rig-cockpit-harness.jpg) | ![Under-Seat MAIRA G-Tensioner with DS51150 Servos](assets/rig-tensioner-closeup.jpg) |
+
+> [!TIP]
+> **2-Point DIY WWII Harness Note:** Because this is for flight sims rather than high-lateral sim racing, a simple **2-point shoulder harness** works great — you don't need a full 4- or 5-point racing harness. Making your own straps out of tan/khaki canvas webbing keeps things clean and gives the cockpit a great **WWII warbird aesthetic**.
+
 ---
 
 ## 1. Parts List & Estimated Build Cost (USD)
@@ -21,7 +30,7 @@ Typical total DIY build cost is **~$203 – $335 USD complete** (or **~$168 – 
 | **Wiring, Connectors & Optional 12V Fan** | 1 set | 14–16 AWG power wire, Wago/Molex connectors, heat shrink, optional cooling fan. | $15 – $25 |
 | **PETG Filament (3D-Printed Arms & Housing)** | ~1 spool | ~0.5–1 kg PETG (or PLA+). Download STLs from [mairapp.com](https://mairapp.com/home/maira-g-tensioner/). *(Add ~$30–$60 if using a print service.)* | $15 – $25 |
 | **Fasteners, Heat-Set Inserts & Rig Mounts** | 1 set | M3/M4/M6 bolts, washers, nuts, M3/M4 heat-set inserts, and M6 T-nuts for aluminum profile rigs. | $15 – $25 |
-| **4-Point or 5-Point Shoulder Harness** | 1 | 2" or 3" racing/flight harness *(skip if you already have one on your rig)*. | $35 – $65 |
+| **Shoulder Harness (2-Pt DIY or 4/5-Pt)** | 1 | A simple **DIY 2-point WWII canvas webbing harness** (~$15–$25) works great for flight sims, or use a standard 4/5-point racing harness (~$35–$65). | $15 – $65 |
 | **Estimated Total (Core Build, no harness)** | | *Electronics + 3D filament + fasteners* | **~$168 – $270** |
 | **Estimated Total (Complete Build w/ harness)** | | *Everything needed from scratch (assuming 3D printer access)* | **~$203 – $335** |
 
