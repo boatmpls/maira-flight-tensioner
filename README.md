@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/icon.png" alt="MAIRA FlightTensioner Icon" width="110" />
+</p>
+
 # MAIRA FlightTensioner
 
 **A dedicated, low-latency DCS World flight-simulator controller for the DIY [MAIRA G-Tensioner](https://mairapp.com/home/maira-g-tensioner/) seatbelt tensioner — built specifically for WWII warbirds and VR.**
@@ -8,6 +12,15 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38bdf8?style=flat-square)](https://www.python.org/)
 
 > **Zero Arduino firmware changes required.** MAIRA FlightTensioner speaks natively to Marvin Herbold's stock `SBT.ino` firmware over USB serial (`115200` baud) and reads DCS World telemetry directly via `Export.lua` — no SimHub required.
+
+![MAIRA FlightTensioner Dashboard — G-Load & Stall Buffet](docs/assets/dashboard-gload.png)
+
+<details>
+<summary>More screenshots (Harness Release Modifier, Calibration &amp; Virtual Sandbox)</summary>
+
+![MAIRA FlightTensioner — Harness Release Keybind Modifier & Calibration](docs/assets/dashboard-release.png)
+
+</details>
 
 ---
 
@@ -69,10 +82,11 @@ cd maira-flight-tensioner
 python -m pip install --user -r requirements.txt
 ```
 
-### 2. Launch FlightTensioner
+### 2. Launch FlightTensioner (or Create a Desktop Shortcut)
 Make sure SimHub / MAIRA isn't holding the Arduino's COM port, then double-click:
 - **`launch_flight_tensioner.bat`** (auto-minimizes console, opens dashboard at `http://127.0.0.1:8765`, sits in Windows system tray)
 - or **`launch_tray_silent.vbs`** (tray-only, no console window)
+- Optional: run `powershell -ExecutionPolicy Bypass -File create_desktop_shortcut.ps1` to create a Desktop shortcut with the vintage WWII cockpit G-meter icon.
 
 Command-line flags:
 ```powershell

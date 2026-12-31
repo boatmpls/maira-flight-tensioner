@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MAIRA FlightTensioner — DCS World Warbird G-Tensioner Controller &amp; Build Guide</title>
   <meta name="description" content="Open-source DCS World flight-simulator controller and hardware build guide for the DIY MAIRA G-Tensioner seatbelt tensioner — built for WWII warbirds and VR." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,10 +14,11 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="#top" class="nav-brand">
-        <span class="brand-badge">G</span>
+        <img src="assets/icon.png" alt="MAIRA FlightTensioner" class="brand-badge" width="34" height="34" />
         <span>MAIRA FlightTensioner</span>
       </a>
       <nav class="nav-links">
+        <a href="#dashboard">UI Preview</a>
         <a href="#why">Why Flight-Native</a>
         <a href="#cues">5-Layer Model</a>
         <a href="#hardware">Hardware Build</a>
@@ -96,6 +99,32 @@
           <text x="885" y="98" fill="#fcd34d" font-size="11" text-anchor="middle">Left &amp; Right Shoulder</text>
           <text x="885" y="113" fill="#fcd34d" font-size="11" text-anchor="middle">Harness Straps</text>
         </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Software UI Preview -->
+  <section id="dashboard">
+    <div class="container">
+      <div class="section-kicker">Cockpit Dashboard UI</div>
+      <h2>Live 30 Hz Telemetry, G-Curve Tuning &amp; Cross-Device Keybinds</h2>
+      <p class="section-intro">
+        Runs locally at <code>http://127.0.0.1:8765</code> (or on a phone/tablet over Wi-Fi with <code>--lan</code> while wearing your VR headset) and sits quietly in the Windows system tray.
+      </p>
+
+      <div class="screenshot-grid">
+        <figure class="screenshot-figure">
+          <img src="assets/dashboard-gload.png" alt="MAIRA FlightTensioner G-Load and Profiles Dashboard showing 4.2G turn, 13.6 deg AoA stall buffet, left/right servo angles, and live G-transfer curve" />
+          <figcaption>
+            <strong>G-Load &amp; Profiles Tab:</strong> Live 4.20 G turn in the P-51D Mustang entering 53% high-AoA stall buffet (<code>16 Hz</code> Arduino vibration overlay), asymmetric L/R servo tension (<code>110.5&deg; / 108.5&deg;</code>), 3 switchable Vertical G modes, and the live transfer curve.
+          </figcaption>
+        </figure>
+        <figure class="screenshot-figure">
+          <img src="assets/dashboard-release.png" alt="MAIRA FlightTensioner Calibration, Harness Release Modifier and Virtual Flight Sandbox Tab" />
+          <figcaption>
+            <strong>Harness Release Modifier, Calibration &amp; Virtual Sandbox:</strong> Bind any HOTAS button as an optional Modifier + any button-box switch or key as Trigger, adjust exact slack angle below flight Min, and test every cue without even launching DCS.
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
