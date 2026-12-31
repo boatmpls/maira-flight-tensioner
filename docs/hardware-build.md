@@ -9,16 +9,23 @@ This document summarizes the electronics bill of materials, wiring pinout, firmw
 
 ---
 
-## 1. Bill of Materials (Electronics Overview)
+## 1. Parts List & Estimated Build Cost (USD)
 
-| Component | Specification | Notes |
-| :--- | :--- | :--- |
-| **Microcontroller** | 1× Arduino Nano (ATmega328P) | USB-Serial CH340 or FTDI clone works cleanly (`115200` baud). |
-| **Servos** | 2× DS51150 12V Digital Servos | 180° range (`500–2500 µs` pulse width, `1500 µs` center), high-torque metal gear. |
-| **Power Supply** | 1× 12V DC Power Supply (20A+ recommended) | Dual DS51150 servos draw high peak current under sustained 5–6G loads. **Never power servos from the Arduino 5V pin.** |
-| **Harness** | 4-point or 5-point shoulder harness | Mount shoulder straps behind the seat backrest routed over the tensioner arms. |
-| **Mechanical / Mounts** | 3D-printed arms, brackets & enclosure | Download from [mairapp.com/home/maira-g-tensioner](https://mairapp.com/home/maira-g-tensioner/). |
-| **Cooling & Cabling** | Optional 12V cooling fan + USB cable + 14–16 AWG power wire | Use sufficiently thick power leads between the 12V PSU and servo power rail. |
+Typical total DIY build cost is **~$203 – $335 USD complete** (or **~$168 – $270 USD** if you already have a harness and 3D printer) — a fraction of the $1,000–$2,000+ cost of commercial active belt tensioners.
+
+| Part | Qty | Specification / Notes | Est. Cost (USD) |
+| :--- | :---: | :--- | :---: |
+| **DS51150 12V Digital Servos (180°)** | 2 | 150 kg·cm metal-gear high-torque servos (`500–2500 µs`, `1500 µs` center). Typically $45–$55 each on AliExpress/Amazon. | $90 – $110 |
+| **Arduino Nano + Terminal Board + USB Cable** | 1 | ATmega328P (CH340 or FTDI USB-Serial) + optional screw-terminal expansion board & 2 m USB cable. | $8 – $20 |
+| **12V DC Power Supply (20A–30A / 250W+)** | 1 | e.g., MeanWell LRS-350-12 (~$30) or enclosed brick like GST280A12 (~$65). **Never power servos from the Arduino 5V pin.** | $25 – $65 |
+| **Wiring, Connectors & Optional 12V Fan** | 1 set | 14–16 AWG power wire, Wago/Molex connectors, heat shrink, optional cooling fan. | $15 – $25 |
+| **PETG Filament (3D-Printed Arms & Housing)** | ~1 spool | ~0.5–1 kg PETG (or PLA+). Download STLs from [mairapp.com](https://mairapp.com/home/maira-g-tensioner/). *(Add ~$30–$60 if using a print service.)* | $15 – $25 |
+| **Fasteners, Heat-Set Inserts & Rig Mounts** | 1 set | M3/M4/M6 bolts, washers, nuts, M3/M4 heat-set inserts, and M6 T-nuts for aluminum profile rigs. | $15 – $25 |
+| **4-Point or 5-Point Shoulder Harness** | 1 | 2" or 3" racing/flight harness *(skip if you already have one on your rig)*. | $35 – $65 |
+| **Estimated Total (Core Build, no harness)** | | *Electronics + 3D filament + fasteners* | **~$168 – $270** |
+| **Estimated Total (Complete Build w/ harness)** | | *Everything needed from scratch (assuming 3D printer access)* | **~$203 – $335** |
+
+> *Prices vary between AliExpress and Amazon US. Check [mairapp.com/home/maira-g-tensioner](https://mairapp.com/home/maira-g-tensioner/) for Marvin's official STL files, exact fastener dimensions, and recommended shopping links.*
 
 ---
 

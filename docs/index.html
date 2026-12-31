@@ -45,6 +45,7 @@
       </div>
 
       <div class="hero-pills">
+        <span class="pill ok">~$200&ndash;$335 Complete DIY Build</span>
         <span class="pill ok">Zero Firmware Reflash (Stock SBT.ino)</span>
         <span class="pill info">No SimHub Required</span>
         <span class="pill">100 Hz Direct UDP Telemetry</span>
@@ -254,45 +255,92 @@
         <a href="https://mairapp.com/home/maira-g-tensioner/" target="_blank" rel="noopener"><strong>mairapp.com/home/maira-g-tensioner</strong></a>.
       </div>
 
-      <h3>1. Electronics Bill of Materials</h3>
-      <div class="table-wrap" style="margin-bottom: 24px;">
+      <h3>1. Parts List &amp; Estimated Build Cost (USD)</h3>
+      <div class="cost-strip">
+        <div class="cost-stat">
+          <div class="cost-lbl">Core Build (No Harness)</div>
+          <div class="cost-val">~$168 &ndash; $270</div>
+          <div class="cost-sub">Servos, Arduino, 12V PSU, filament &amp; fasteners</div>
+        </div>
+        <div class="cost-stat accent">
+          <div class="cost-lbl">Complete DIY Build</div>
+          <div class="cost-val">~$203 &ndash; $335</div>
+          <div class="cost-sub">Everything from scratch incl. 4-point harness</div>
+        </div>
+        <div class="cost-stat">
+          <div class="cost-lbl">Commercial Tensioners</div>
+          <div class="cost-val">$1,000 &ndash; $2,000+</div>
+          <div class="cost-sub">Typical off-the-shelf active belt systems</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 12px;">
         <table>
           <thead>
             <tr>
               <th>Part</th>
-              <th>Specification</th>
-              <th>Notes</th>
+              <th>Qty</th>
+              <th>Specification &amp; Notes</th>
+              <th>Est. Cost (USD)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Arduino Nano</strong></td>
-              <td>1&times; ATmega328P (CH340 or FTDI USB-Serial)</td>
-              <td>Connects to PC via USB (`115200` baud). Auto-discovered by FlightTensioner.</td>
+              <td><strong>DS51150 12V Digital Servos (180&deg;)</strong></td>
+              <td>2</td>
+              <td>150 kg&middot;cm metal-gear servos (<code>500&ndash;2500 &micro;s</code>, <code>1500 &micro;s</code> center). Typically $45&ndash;$55 each on AliExpress/Amazon.</td>
+              <td><strong>$90 &ndash; $110</strong></td>
             </tr>
             <tr>
-              <td><strong>Digital Servos</strong></td>
-              <td>2&times; DS51150 12V High-Torque Servos (180&deg;)</td>
-              <td><code>500&ndash;2500 &micro;s</code> PWM pulse width, <code>1500 &micro;s</code> center (90.0&deg;).</td>
+              <td><strong>Arduino Nano + Terminal Board + USB</strong></td>
+              <td>1</td>
+              <td>ATmega328P (CH340 or FTDI USB-Serial) + optional screw-terminal expansion board &amp; 2 m USB cable.</td>
+              <td><strong>$8 &ndash; $20</strong></td>
             </tr>
             <tr>
-              <td><strong>12V Power Supply</strong></td>
-              <td>1&times; 12V DC PSU (20A+ recommended)</td>
-              <td>Sustained 5&ndash;6G dogfight loads draw high current. <strong>Never power servos from Arduino 5V.</strong></td>
+              <td><strong>12V DC Power Supply (20A&ndash;30A / 250W+)</strong></td>
+              <td>1</td>
+              <td>e.g., MeanWell LRS-350-12 (~$30) or enclosed brick like GST280A12 (~$65). <strong>Never power servos from Arduino 5V.</strong></td>
+              <td><strong>$25 &ndash; $65</strong></td>
             </tr>
             <tr>
-              <td><strong>Harness &amp; 3D Mounts</strong></td>
-              <td>4-point / 5-point shoulder harness + printed arms</td>
-              <td>3D-print parts and mechanical mounting per <a href="https://mairapp.com/home/maira-g-tensioner/" target="_blank" rel="noopener">mairapp.com</a>.</td>
+              <td><strong>Wiring, Connectors &amp; Optional 12V Fan</strong></td>
+              <td>1 set</td>
+              <td>14&ndash;16 AWG power wire, Wago/Molex connectors, heat shrink, optional cooling fan.</td>
+              <td><strong>$15 &ndash; $25</strong></td>
             </tr>
             <tr>
-              <td><strong>Wiring &amp; Cooling</strong></td>
-              <td>14&ndash;16 AWG power wire, signal leads, optional 12V fan</td>
-              <td>Tie 12V PSU ground, both servo grounds, and Arduino <code>GND</code> together.</td>
+              <td><strong>PETG Filament (3D-Printed Mounts/Arms)</strong></td>
+              <td>~1 spool</td>
+              <td>~0.5&ndash;1 kg PETG (or PLA+). STL files from <a href="https://mairapp.com/home/maira-g-tensioner/" target="_blank" rel="noopener">mairapp.com</a>. <em>(Add ~$30&ndash;$60 if using a print service.)</em></td>
+              <td><strong>$15 &ndash; $25</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Fasteners, Inserts &amp; Rig Mounts</strong></td>
+              <td>1 set</td>
+              <td>M3/M4/M6 bolts, washers, nuts, M3/M4 heat-set inserts, and M6 T-nuts for aluminum profile rigs.</td>
+              <td><strong>$15 &ndash; $25</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4-Point or 5-Point Shoulder Harness</strong></td>
+              <td>1</td>
+              <td>2&quot; or 3&quot; racing/flight shoulder harness <em>(skip if you already have one on your rig)</em>.</td>
+              <td><strong>$35 &ndash; $65</strong></td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="3">Estimated Total &mdash; Core Build (without harness, assuming 3D printer access)</td>
+              <td>~$168 &ndash; $270</td>
+            </tr>
+            <tr class="total-row highlight">
+              <td colspan="3">Estimated Total &mdash; Complete Build (including new 4-point harness)</td>
+              <td>~$203 &ndash; $335</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p class="muted" style="margin: 0 0 24px; font-size: 13px;">
+        Prices vary between AliExpress and Amazon US. See <a href="https://mairapp.com/home/maira-g-tensioner/" target="_blank" rel="noopener">mairapp.com/home/maira-g-tensioner</a> for Marvin's official STL files, exact fastener dimensions, and recommended vendor links.
+      </p>
 
       <h3>2. Wiring Schematic (<code>SBT.ino</code> Default Pinout)</h3>
       <div class="diagram-box" style="margin-bottom: 18px;" aria-label="Arduino Nano and Dual DS51150 Wiring Schematic">

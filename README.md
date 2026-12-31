@@ -58,13 +58,14 @@ Sim-racing belt tensioner plugins (such as SimHub's racing plugins) assume a car
 
 ---
 
-## Hardware Build Guide
+## Hardware Build Guide & Estimated Cost
 
 Want to build the physical G-Tensioner rig from scratch?
-Read the full **[Hardware Build, Wiring & Flashing Guide](docs/hardware-build.md)** (or view it on the **[GitHub Pages site](https://boatmpls.github.io/maira-flight-tensioner/#hardware)**).
+Read the full **[Parts List, Wiring & Flashing Guide](docs/hardware-build.md)** (or view it on the **[GitHub Pages site](https://boatmpls.github.io/maira-flight-tensioner/#hardware)**).
 
-- Mechanical design, 3D-print files, and `SBT.ino` Arduino firmware are created by **Marvin Herbold** at **[mairapp.com/home/maira-g-tensioner](https://mairapp.com/home/maira-g-tensioner/)**.
-- Electronics summary: **Arduino Nano** + **2× DS51150 12V digital servos** (`D10` Left, `D9` Right) + **12V DC power supply** (with common ground tied to Arduino `GND`).
+- **Estimated DIY Build Cost:** **~$203 – $335 USD** complete with a new 4-point harness (or **~$168 – $270 USD** if you already have a harness and 3D printer) — compared to $1,000–$2,000+ for commercial active belt tensioners.
+- **Core Electronics:** **Arduino Nano** + **2× DS51150 12V 150kg·cm servos** (`D10` Left, `D9` Right) + **12V 20A+ DC power supply** (with common ground tied to Arduino `GND`).
+- **Mechanical Design & Firmware Credit:** 3D-print files, mechanical assembly, and `SBT.ino` Arduino firmware are created by **Marvin Herbold** at **[mairapp.com/home/maira-g-tensioner](https://mairapp.com/home/maira-g-tensioner/)**.
 
 ---
 
