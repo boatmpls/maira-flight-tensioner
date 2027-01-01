@@ -20,7 +20,7 @@ This document summarizes the electronics bill of materials, wiring pinout, firmw
 
 ## 1. Parts List & Estimated Build Cost (USD)
 
-Typical total DIY build cost is **~$203 – $335 USD complete** (or **~$168 – $270 USD** if you already have a harness and 3D printer) — a fraction of the $1,000–$2,000+ cost of commercial active belt tensioners.
+Typical total DIY build cost is **~$183 – $335 USD complete** (or **~$168 – $270 USD** if you already have a harness and 3D printer) — a fraction of the $1,000–$2,000+ cost of commercial active belt tensioners.
 
 | Part | Qty | Specification / Notes | Est. Cost (USD) |
 | :--- | :---: | :--- | :---: |
@@ -32,7 +32,7 @@ Typical total DIY build cost is **~$203 – $335 USD complete** (or **~$168 – 
 | **Fasteners, Heat-Set Inserts & Rig Mounts** | 1 set | M3/M4/M6 bolts, washers, nuts, M3/M4 heat-set inserts, and M6 T-nuts for aluminum profile rigs. | $15 – $25 |
 | **Shoulder Harness (2-Pt DIY or 4/5-Pt)** | 1 | A simple **DIY 2-point WWII canvas webbing harness** (~$15–$25) works great for flight sims, or use a standard 4/5-point racing harness (~$35–$65). | $15 – $65 |
 | **Estimated Total (Core Build, no harness)** | | *Electronics + 3D filament + fasteners* | **~$168 – $270** |
-| **Estimated Total (Complete Build w/ harness)** | | *Everything needed from scratch (assuming 3D printer access)* | **~$203 – $335** |
+| **Estimated Total (Complete Build w/ harness)** | | *Everything needed from scratch (assuming 3D printer access)* | **~$183 – $335** |
 
 > *Prices vary between AliExpress and Amazon US. Check [mairapp.com/home/maira-g-tensioner](https://mairapp.com/home/maira-g-tensioner/) for Marvin's official STL files, exact fastener dimensions, and recommended shopping links.*
 

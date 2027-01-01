@@ -68,7 +68,7 @@ Read the full **[Parts List, Wiring & Flashing Guide](docs/hardware-build.md)** 
 | <img src="docs/assets/rig-cockpit-harness.jpg" alt="WWII Cockpit with 2-point tan canvas harness" width="420" /> | <img src="docs/assets/rig-tensioner-closeup.jpg" alt="Under-seat MAIRA G-Tensioner close-up" width="420" /> |
 
 - **2-Point WWII Harness Tip:** For flight sims, a simple **2-point shoulder harness** works great — making your own out of tan canvas webbing keeps the setup simple and gives the pit an authentic WWII warbird aesthetic (no bulky 4/5-point racing harness required).
-- **Estimated DIY Build Cost:** **~$185 – $335 USD** complete (or **~$168 – $270 USD** without harness, assuming 3D printer access) — compared to $1,000–$2,000+ for commercial active belt tensioners.
+- **Estimated DIY Build Cost:** **~$183 – $335 USD** complete (or **~$168 – $270 USD** without harness, assuming 3D printer access) — compared to $1,000–$2,000+ for commercial active belt tensioners.
 - **Core Electronics:** **Arduino Nano** + **2× DS51150 12V 150kg·cm servos** (`D10` Left, `D9` Right) + **12V 20A+ DC power supply** (with common ground tied to Arduino `GND`).
 - **Mechanical Design & Firmware Credit:** 3D-print files, mechanical assembly, and `SBT.ino` Arduino firmware are created by **Marvin Herbold** at **[mairapp.com/home/maira-g-tensioner](https://mairapp.com/home/maira-g-tensioner/)**.
 
